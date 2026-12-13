@@ -65,7 +65,7 @@ public class FolderTree {
      * Starts displaying child nodes if the root represents a directory.
      */
     public void displayTree() {
-        System.out.println(root);
+        System.out.println(root.getName());
         if  (root.isDirectory()) {
             displayNode(root , "");
         }
