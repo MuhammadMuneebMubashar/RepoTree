@@ -89,8 +89,7 @@ public class FolderTree {
             isLast = (i == children.size() - 1);
             connector = isLast ? "└── " : "├── ";
             System.out.println(
-                    prefix + connector + (child.isDirectory() ? "[DIR]  " : "[FILE] ")
-                            + child.getName());
+                    prefix + connector + child.getName());
             childPrefix = prefix + (isLast ? "    " : "│   ");
             if (child.isDirectory()) {
                 displayNode(child, childPrefix);
