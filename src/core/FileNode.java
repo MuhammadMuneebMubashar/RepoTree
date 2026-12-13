@@ -57,7 +57,11 @@ public class FileNode{
      * @param children list of child nodes
      */
     public void setChildren(ArrayList<FileNode> children) {
-        this.children = children;
+        if (isDirectory) {
+            this.children = children;
+        }else{
+            throw new IllegalArgumentException("Cannot set children for a file node");
+        }
     }
 
     /**
