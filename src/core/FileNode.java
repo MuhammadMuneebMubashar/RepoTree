@@ -42,12 +42,11 @@ public class FileNode{
         setName(other.getName());
         setDirectory(other.isDirectory());
         setPath(other.getPath());
-        if (other.getChildren() != null) {
-            setChildren(other.getChildren().stream()
-                    .map(FileNode::new)
-                    .collect(Collectors.toCollection(ArrayList::new)));
+
+        if (isDirectory()) {
+            setChildren(other.getChildren());
         } else {
-            setChildren(new ArrayList<>());
+            this.children = new ArrayList<>();
         }
     }
 
@@ -57,7 +56,7 @@ public class FileNode{
      * @param children list of child nodes
      */
     public void setChildren(ArrayList<FileNode> children) {
-        if (isDirectory) {
+        if (this.isDirectory()) {
             this.children = children;
         }else{
             throw new IllegalArgumentException("Cannot set children for a file node");
